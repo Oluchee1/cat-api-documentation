@@ -1,0 +1,52 @@
+# This tells the tool this is an OpenAPI 3.0 file
+openapi: 3.0.3
+
+# Basic information about your API project
+info:
+  title: The Cat API
+  description: A simple API to get pictures of cats.
+  version: 1.0.0
+
+# The root address for the API
+servers:
+  - url: https://api.thecatapi.com/v1
+
+# The most important part: the available endpoints
+paths:
+  /images/search:
+    # This is a GET request
+    get:
+      summary: Get random cat images
+      description: Returns a list of random cat images. You can control the number of results.
+      # Here we define the possible parameters (like ?limit=5)
+      parameters:
+        - name: limit
+          in: query
+          description: The number of images to return. Default is 1.
+          required: false
+          schema:
+            type: integer
+            example: 5
+      # Here we define what a successful response looks like
+      responses:
+        '200':
+          description: A successful response with an array of cat image objects.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      example: "MTY3MTgzMw"
+                    url:
+                      type: string
+                      example: "https://cdn2.thecatapi.com/images/MTY3MTgzMw.jpg"
+                    width:
+                      type: integer
+                      example: 800
+                    height:
+                      type: integer
+                      example: 1200
